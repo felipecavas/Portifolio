@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Felipe Cavalheiro — Portfólio</title>
+  <meta name="description" content="Portfólio de Felipe Cavalheiro, jornalista com atuação em reportagem de tecnologia, IA, cibersegurança e negócios, e experiência em assessoria de imprensa B2B.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fafafa;
+      --bg-alt: #f2f4f7;
+      --surface: #ffffff;
+      --text: #18181b;
+      --muted: #52525b;
+      --subtle: #71717a;
+      --border: #e4e4e7;
+      --accent: #0f3d5e;
+      --accent-soft: #eaf2f7;
+      --radius: 10px;
+      --max-w: 880px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Cabeçalho */
+    header {
+      padding: 60px 0 36px;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .kicker {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(2.15rem, 4.5vw, 2.9rem);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .bio {
+      font-size: 1.03rem;
+      color: var(--muted);
+      max-width: 68ch;
+      margin-bottom: 22px;
+    }
+
+    .specialties {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+
+    .tag {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Navegação rápida entre frentes */
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .quick-nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.18s;
+    }
+
+    .quick-nav a:hover {
+      color: var(--accent);
+    }
+
+    .nav-num {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* Faixas de seção */
+    .band {
+      padding: 60px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .band-light {
+      background-color: var(--bg);
+    }
+
+    .band-alt {
+      background-color: var(--bg-alt);
+    }
+
+    .band-white {
+      background-color: var(--surface);
+    }
+
+    .section-eyebrow {
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(1.65rem, 3vw, 2.05rem);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin-bottom: 20px;
+    }
+
+    h3.sub-heading {
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--subtle);
+      margin: 34px 0 14px;
+    }
+
+    /* Bloco de resumo da atuação dentro de cada seção */
+    .role-summary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 28px;
+    }
+
+    .role-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .role-title {
+      font-weight: 600;
+      font-size: 1.02rem;
+      color: var(--text);
+    }
+
+    .role-period {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--subtle);
+    }
+
+    .role-org {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .role-desc {
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    /* Grid de clientes (Assessoria) */
+    .clients-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 8px;
+    }
+
+    .client-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .client-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 4px 12px rgba(15, 61, 94, 0.06);
+    }
+
+    .client-logo-box {
+      height: 56px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .client-logo-box img {
+      max-height: 36px;
+      max-width: 132px;
+      width: auto;
+      object-fit: contain;
+      filter: grayscale(100%);
+      opacity: 0.85;
+      transition: filter 0.2s ease, opacity 0.2s ease;
+    }
+
+    .client-logo-box img.logo-kallas {
+      max-height: 54px;
+      max-width: 120px;
+    }
+
+    .client-logo-box img.logo-skyone {
+      max-height: none;
+      width: 145px;
+      height: auto;
+    }
+
+    .client-card:hover .client-logo-box img {
+      filter: grayscale(0%);
+      opacity: 1;
+    }
+
+    .client-fallback {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .client-sector {
+      font-size: 0.76rem;
+      color: var(--subtle);
+      line-height: 1.35;
+    }
+
+    /* Lista de textos */
+    .articles-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .card {
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      transition: border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(15, 61, 94, 0.06);
+    }
+
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--subtle);
+      margin-bottom: 8px;
+    }
+
+    .card-category {
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .card-badge {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--muted);
+      background: #f4f4f5;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .card-title {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.24rem;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .card:hover .card-title {
+      color: var(--accent);
+    }
+
+    .card-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--subtle);
+    }
+
+    .read-more {
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    /* Rodapé */
+    footer {
+      background: var(--surface);
+      padding: 28px 0;
+      font-size: 0.86rem;
+      color: var(--subtle);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    footer a {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 720px) {
+      .clients-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 40px 0 28px;
+      }
+
+      .band {
+        padding: 44px 0;
+      }
+
+      .card, .role-summary {
+        padding: 18px;
+      }
+
+      .card-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <p class="kicker">Portfólio Profissional</p>
+      <h1>Felipe Cavalheiro</h1>
+      <p class="bio">
+        Jornalista com atuação em reportagem de tecnologia, inteligência artificial, cibersegurança, regulação digital e negócios, além de experiência prévia em assessoria de imprensa para contas corporativas B2B.
+      </p>
+
+      <div class="specialties" aria-label="Áreas de especialidade">
+        <span class="tag">Tecnologia &amp; IA</span>
+        <span class="tag">Cibersegurança</span>
+        <span class="tag">Regulação Digital</span>
+        <span class="tag">Economia &amp; Negócios</span>
+        <span class="tag">Assessoria &amp; Conteúdo B2B</span>
+      </div>
+
+      <div class="contact-bar">
+        <a class="btn" href="mailto:felipecavalheiro542@gmail.com">felipecavalheiro542@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/felipe-cavalheiro-a49206270/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      </div>
+
+      <nav class="quick-nav" aria-label="Seções do portfólio">
+        <a href="#reporter"><span class="nav-num">01</span> Atuação como Repórter</a>
+        <a href="#assessoria"><span class="nav-num">02</span> Assessoria de Imprensa</a>
+        <a href="#formacao"><span class="nav-num">03</span> Formação</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 01 · ATUAÇÃO COMO REPÓRTER -->
+    <section id="reporter" class="band band-light">
+      <div class="container">
+        <p class="section-eyebrow">01 · Redação</p>
+        <h2>Atuação como Repórter</h2>
+
+        <div class="role-summary">
+          <div class="role-top">
+            <span class="role-title">Editoria de Tecnologia</span>
+            <span class="role-period">2025 — 2026</span>
+          </div>
+          <div class="role-org">Portal VIVA · Agência Estado</div>
+          <p class="role-desc">
+            Apuração e redação de reportagens analíticas e pautas especiais sobre inteligência artificial, cibersegurança, regulação digital, economia e mercado. Cruzamento de pesquisas e dados públicos, entrevistas com fontes técnicas e executivos, e produção de visualizações de dados interativas.
+          </p>
+        </div>
+
+        <h3 class="sub-heading">Reportagens selecionadas</h3>
+
+        <div class="articles-list">
+
+          <a class="card" href="https://viva.com.br/tecnologia/gasto-publico-com-big-techs-supera-r-10-bi-em-um-ano-e-preocupa-entidades.html" target="_blank" rel="noopener noreferrer">
+            <div class="card-meta">
+              <span class="card-category">IA &amp; Regulação</span>
+              <span>·</span>
+              <span>Dezembro de 2026</span>
+              <span class="card-badge">Com infográfico interativo</span>
+            </div>
+            <h3 class="card-title">Gasto público com big techs supera R$ 10 bi em um ano e preocupa entidades</h3>
+            <p class="card-desc">Reportagem baseada em levantamento da Fundação Friedrich Ebert e do Instituto Vladimir Herzog com dados do Comprasnet e PNCP sobre contratos de nuvem, licenças e soberania digital.</p>
+            <div class="card-footer">
+              <span>Portal VIVA · Agência Estado</span>
+              <span class="read-more">Ler matéria →</span>
+            </div>
+          </a>
+
+          <a class="card" href="https://viva.com.br/tecnologia/veja-como-o-uso-descuidado-de-ia-aumenta-o-perigo-do-mundo-virtual.html" target="_blank" rel="noopener noreferrer">
+            <div class="card-meta">
+              <span class="card-category">Cibersegurança &amp; Governança</span>
+              <span>·</span>
+              <span>Outubro de 2026</span>
+            </div>
+            <h3 class="card-title">Veja como o uso descuidado de IA aumenta o perigo do mundo virtual</h3>
+            <p class="card-desc">Análise sobre como ferramentas de inteligência artificial ampliam a superfície de ataques e vazamentos de dados, com entrevista de executivo de cibersegurança (Nava).</p>
+            <div class="card-footer">
+              <span>Portal VIVA · Agência Estado</span>
+              <span class="read-more">Ler matéria →</span>
+            </div>
+          </a>
+
+          <a class="card" href="https://viva.com.br/tecnologia/pl-dos-mercados-digitais-entenda-o-que-pode-mudar-nas-compras-online.html" target="_blank" rel="noopener noreferrer">
+            <div class="card-meta">
+              <span class="card-category">Economia &amp; Mercado</span>
+              <span>·</span>
+              <span>Dezembro de 2026</span>
+            </div>
+            <h3 class="card-title">PL dos Mercados Digitais: entenda o que pode mudar nas compras online</h3>
+            <p class="card-desc">Explicativa regulatória e econômica sobre o projeto de concorrência digital, papel do Cade e impactos para grandes plataformas de e-commerce e varejo.</p>
+            <div class="card-footer">
+              <span>Portal VIVA · Agência Estado</span>
+              <span class="read-more">Ler matéria →</span>
+            </div>
+          </a>
+
+          <a class="card" href="https://viva.com.br/tecnologia/estudo-revela-que-a-renda-pesa-mais-do-a-que-idade-no-letramento-digital.html" target="_blank" rel="noopener noreferrer">
+            <div class="card-meta">
+              <span class="card-category">Economia &amp; Mercado</span>
+              <span>·</span>
+              <span>Dezembro de 2026</span>
+              <span class="card-badge">Com infográfico interativo</span>
+            </div>
+            <h3 class="card-title">Estudo revela que a renda pesa mais do que a idade no letramento digital</h3>
+            <p class="card-desc">Leitura de pesquisa da Consumoteca com 2 mil entrevistados cruzando classe social, uso de serviços digitais e confiança em transações bancárias online.</p>
+            <div class="card-footer">
+              <span>Portal VIVA · Agência Estado</span>
+              <span class="read-more">Ler matéria →</span>
+            </div>
+          </a>
+
+          <a class="card" href="https://viva.com.br/tecnologia/ia-brasileira-transforma-experiencia-de-vida-em-renda-para-os-usuarios.html" target="_blank" rel="noopener noreferrer">
+            <div class="card-meta">
+              <span class="card-category">IA &amp; Negócios</span>
+              <span>·</span>
+              <span>Dezembro de 2026</span>
+            </div>
+            <h3 class="card-title">IA brasileira transforma experiência de vida em renda para os usuários</h3>
+            <p class="card-desc">Reportagem de negócios e inovação sobre a startup MyBrain.ai e a parceria com a UFG, detalhando modelo de negócio, remuneração de dados e tecnologia nacional.</p>
+            <div class="card-footer">
+              <span>Portal VIVA · Agência Estado</span>
+              <span class="read-more">Ler matéria →</span>
+            </div>
+          </a>
+
+          <a class="card" href="https://viva.com.br/tecnologia/onu-classifica-servico-de-governo-digital-do-brasil-como-melhor-da-america.html" target="_blank" rel="noopener noreferrer">
+            <div class="card-meta">
+              <span class="card-category">Infraestrutura &amp; Governo Digital</span>
+              <span>·</span>
+              <span>Novembro de 2026</span>
+              <span class="card-badge">Com infográfico interativo</span>
+            </div>
+            <h3 class="card-title">ONU classifica governo digital do Brasil como o melhor das Américas</h3>
+            <p class="card-desc">Análise do ranking internacional da ONU (UN DESA) sobre serviços públicos digitais, infraestrutura de telecomunicações e posição do país frente a outras economias.</p>
+            <div class="card-footer">
+              <span>Portal VIVA · Agência Estado</span>
+              <span class="read-more">Ler matéria →</span>
+            </div>
+          </a>
+
+          <a class="card" href="https://viva.com.br/tecnologia/populacao-50-tem-renda-mas-pouca-presenca-no-mundo-digital-mostra-pesquisa.html" target="_blank" rel="noopener noreferrer">
+            <div class="card-meta">
+              <span class="card-category">Economia &amp; Mercado</span>
+              <span>·</span>
+              <span>Novembro de 2026</span>
+            </div>
+            <h3 class="card-title">População 50+ tem renda mas pouca presença no mundo digital, mostra pesquisa</h3>
+            <p class="card-desc">Recorte de mercado de R$ 1,8 trilhão a partir da análise de 600 mil menções digitais, com entrevista de liderança executiva sobre estratégia de marcas.</p>
+            <div class="card-footer">
+              <span>Portal VIVA · Agência Estado</span>
+              <span class="read-more">Ler matéria →</span>
+            </div>
+          </a>
+
+          <a class="card" href="https://viva.com.br/tecnologia/disputa-no-tcu-trava-criacao-da-ia-soberana-do-governo.html" target="_blank" rel="noopener noreferrer">
+            <div class="card-meta">
+              <span class="card-category">IA &amp; Regulação</span>
+              <span>·</span>
+              <span>Novembro de 2026</span>
+            </div>
+            <h3 class="card-title">Disputa no TCU trava criação da IA Soberana do governo</h3>
+            <p class="card-desc">Apuração sobre o impasse no Tribunal de Contas da União envolvendo Serpro e fornecedores de IA no desenvolvimento da infraestrutura de inteligência artificial nacional.</p>
+            <div class="card-footer">
+              <span>Portal VIVA · Agência Estado</span>
+              <span class="read-more">Ler matéria →</span>
+            </div>
+          </a>
+
+          <a class="card" href="https://viva.com.br/tecnologia/apenas-27-das-empresas-brasileiras-tem-regras-para-uso-de-ia.html" target="_blank" rel="noopener noreferrer">
+            <div class="card-meta">
+              <span class="card-category">Cibersegurança &amp; Governança</span>
+              <span>·</span>
+              <span>Dezembro de 2025</span>
+            </div>
+            <h3 class="card-title">Apenas 27% das empresas brasileiras têm regras para uso de IA</h3>
+            <p class="card-desc">Pauta voltada ao ambiente corporativo sobre maturidade em governança de inteligência artificial, segurança da informação e riscos operacionais nas empresas.</p>
+            <div class="card-footer">
+              <span>Portal VIVA · Agência Estado</span>
+              <span class="read-more">Ler matéria →</span>
+            </div>
+          </a>
+
+          <a class="card" href="https://viva.com.br/tecnologia/uma-garrafa-por-e-mail-o-impacto-ambiental-da-inteligencia-artificial.html" target="_blank" rel="noopener noreferrer">
+            <div class="card-meta">
+              <span class="card-category">IA &amp; Energia</span>
+              <span>·</span>
+              <span>Junho de 2025</span>
+            </div>
+            <h3 class="card-title">Uma garrafa por e-mail: o impacto ambiental da Inteligência Artificial</h3>
+            <p class="card-desc">Reportagem explicativa sobre consumo de energia e água em data centers que sustentam modelos generativos, conectando tecnologia e infraestrutura energética.</p>
+            <div class="card-footer">
+              <span>Portal VIVA · Agência Estado</span>
+              <span class="read-more">Ler matéria →</span>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · ATUAÇÃO EM ASSESSORIA DE IMPRENSA -->
+    <section id="assessoria" class="band band-alt">
+      <div class="container">
+        <p class="section-eyebrow">02 · Comunicação Corporativa</p>
+        <h2>Atuação em Assessoria de Imprensa</h2>
+
+        <div class="role-summary">
+          <div class="role-top">
+            <span class="role-title">Núcleo de Tecnologia (Estágio)</span>
+            <span class="role-period">11 meses</span>
+          </div>
+          <div class="role-org">RPMA Comunicação</div>
+          <p class="role-desc">
+            Suporte a contas B2B de tecnologia, telecomunicações e mídia OOH, com rotina de clipping estratégico, follow-up com jornalistas e apoio na redação de releases, conteúdos institucionais e artigos de opinião para executivos.
+          </p>
+        </div>
+
+        <h3 class="sub-heading">Clientes atendidos</h3>
+
+        <div class="clients-grid">
+          <div class="client-card">
+            <div class="client-logo-box">
+              <img class="logo-skyone" src="logos/investtech.com.br-skyone-logo-nova.png" alt="Skyone" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
+              <span class="client-fallback">Skyone</span>
+            </div>
+            <span class="client-sector">Nuvem, Dados &amp; Cibersegurança</span>
+          </div>
+
+          <div class="client-card">
+            <div class="client-logo-box">
+              <img src="logos/lecom 1 (1).png" alt="Lecom" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
+              <span class="client-fallback">Lecom</span>
+            </div>
+            <span class="client-sector">Automação &amp; Processos (BPMS)</span>
+          </div>
+
+          <div class="client-card">
+            <div class="client-logo-box">
+              <img src="logos/Logo-Alares.png" alt="Alares" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
+              <span class="client-fallback">Alares</span>
+            </div>
+            <span class="client-sector">Telecomunicações &amp; Fibra</span>
+          </div>
+
+          <div class="client-card">
+            <div class="client-logo-box">
+              <img class="logo-kallas" src="logos/apoiadores-e-patrocinadores-energy-summit-1-1.png" alt="Kallas Mídia OOH" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
+              <span class="client-fallback">Kallas Mídia OOH</span>
+            </div>
+            <span class="client-sector">Mídia Out of Home</span>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">Materiais produzidos</h3>
+
+        <div class="articles-list">
+
+          <a class="card" href="https://www.alaresinternet.com.br/indoalem/alares-em-foco/wi-fi-7-alares-traz-nova-tecnologia-ao-brasil-e-testa-servico-no-carnatal-2024/" target="_blank" rel="noopener noreferrer">
+            <div class="card-meta">
+              <span class="card-category">Conteúdo Institucional · Telecom</span>
+              <span>·</span>
+              <span>Dezembro de 2024</span>
+            </div>
+            <h3 class="card-title">Wi-Fi 7: Alares traz nova tecnologia ao Brasil e testa serviço no Carnatal 2024</h3>
+            <p class="card-desc">Redação de conteúdo institucional e explicativo sobre a estreia do padrão Wi-Fi 7 pela operadora Alares, detalhando ganhos de desempenho e o teste em larga escala.</p>
+            <div class="card-footer">
+              <span>Blog Alares (Indo Além) · via RPMA</span>
+              <span class="read-more">Ler publicação →</span>
+            </div>
+          </a>
+
+          <a class="card" href="https://itforum.com.br/noticias/na-era-da-ia-cuide-dos-processos-e-das-pessoas/" target="_blank" rel="noopener noreferrer">
+            <div class="card-meta">
+              <span class="card-category">Artigo para Executivo · C-level</span>
+              <span>·</span>
+              <span>Abril de 2024</span>
+            </div>
+            <h3 class="card-title">Na era da IA, cuide dos processos e das pessoas</h3>
+            <p class="card-desc">Apoio na redação de artigo de opinião assinado por Tiago Amor (CEO da Lecom), abordando automação, governança de processos e liderança na adoção de IA nas empresas.</p>
+            <div class="card-footer">
+              <span>IT Forum · via RPMA</span>
+              <span class="read-more">Ler artigo →</span>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · FORMAÇÃO -->
+    <section id="formacao" class="band band-white">
+      <div class="container">
+        <p class="section-eyebrow">03 · Formação Acadêmica</p>
+        <h2>Formação</h2>
+
+        <div class="role-summary" style="margin-bottom: 0;">
+          <div class="role-top">
+            <span class="role-title">Bacharelado em Jornalismo</span>
+            <span class="role-period">Concluído em 2026</span>
+          </div>
+          <div class="role-org">Faculdade Cásper Líbero</div>
+          <p class="role-desc">
+            Formação com ênfase em jornalismo digital, apuração orientada a dados e tecnologias emergentes aplicadas à comunicação.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>Felipe Cavalheiro · São Paulo, SP</span>
+      <div class="footer-links">
+        <a href="mailto:felipecavalheiro542@gmail.com">felipecavalheiro542@gmail.com</a>
+        <a href="https://www.linkedin.com/in/felipe-cavalheiro-a49206270/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
